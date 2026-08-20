@@ -1,0 +1,21 @@
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.6
+httpx>=0.25.0
+pydantic>=2.5.0
+python-dotenv>=1.0.0
+langgraph
+langchain-core
+pytest
+pytest-asyncio
+
+# Optional OCR support
+# easyocr>=1.7.1
+
+# Optional document parsers
+# pypdf>=3.17.0
+# python-docx>=1.1.0
+# beautifulsoup4>=4.12.0
+
+# Optional vector database; local fallback works without it
+# chromadb>=0.4.22
