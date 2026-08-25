@@ -10,12 +10,12 @@ pytest
 pytest-asyncio
 
 # Optional OCR support
-# easyocr>=1.7.1
+easyocr>=1.7.1
 
 # Optional document parsers
 # pypdf>=3.17.0
 # python-docx>=1.1.0
 # beautifulsoup4>=4.12.0
 
-# Optional vector database; local fallback works without it
-# chromadb>=0.4.22
+# Persistent vector database
+chromadb>=0.4.22

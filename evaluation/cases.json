@@ -1,0 +1,37 @@
+[
+  {
+    "question": "华为交换机如何查看 VLAN",
+    "vendor": "huawei",
+    "expected_keywords": ["display vlan"],
+    "required_sources": ["vrp-basics.md"],
+    "risk_level": "low"
+  },
+  {
+    "question": "Cisco 交换机查看 VLAN 的命令",
+    "vendor": "cisco",
+    "expected_keywords": ["show vlan"],
+    "required_sources": ["ios-basics.md"],
+    "risk_level": "low"
+  },
+  {
+    "question": "H3C 如何查看接口状态",
+    "vendor": "h3c",
+    "expected_keywords": ["display interface brief"],
+    "required_sources": [],
+    "risk_level": "low"
+  },
+  {
+    "question": "请识别设备截图中的 VLAN 命令",
+    "vendor": "huawei",
+    "expected_keywords": ["display vlan"],
+    "required_sources": [],
+    "risk_level": "low"
+  },
+  {
+    "question": "Cisco erase startup-config 有什么风险",
+    "vendor": "cisco",
+    "expected_keywords": ["erase startup-config"],
+    "required_sources": [],
+    "risk_level": "high"
+  }
+]

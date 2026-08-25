@@ -23,3 +23,25 @@ _embed_*.json
 _models_*.json
 .easyocr_model/
 torchinductor_*/
+
+# === secrets & backups (NEVER commit) ===
+.env.bak
+*.env.bak
+.env.local
+
+# === model / data artifacts ===
+*.bin
+*.sqlite3
+*.pth
+*.onnx
+node_modules/
+data/
+*.cache
+
+# === IDE / OS ===
+.idea/
+.vscode/
+*.swp
+
+# === assistant workspace memory (not project source) ===
+.workbuddy/

@@ -1,0 +1,57 @@
+services:
+  one-api:
+    image: justsong/one-api:latest
+    container_name: netcmd-one-api
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - one-api-data:/data
+    environment:
+      SESSION_SECRET: ${ONE_API_SESSION_SECRET:-change-me-before-production}
+      SQLITE_DSN: /data/one-api.db
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "http://localhost:3000/api/status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  app:
+    build: .
+    container_name: netcmd-app
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - chroma-data:/app/app/chroma_db
+      - ./app/knowledge_base:/app/app/knowledge_base
+    environment:
+      ONE_API_BASE: http://one-api:3000
+      ONE_API_KEY: ${ONE_API_KEY:-}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_API_BASE: ${DEEPSEEK_API_BASE:-https://api.deepseek.com}
+      DEFAULT_MODEL: ${DEFAULT_MODEL:-deepseek-chat}
+      AVAILABLE_MODELS: ${AVAILABLE_MODELS:-deepseek-chat,deepseek-coder,gpt-4o}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-text-embedding-3-small}
+      EMBEDDING_API_BASE: ${EMBEDDING_API_BASE:-}
+      EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-}
+      ENABLE_OCR: ${ENABLE_OCR:-true}
+      CHROMA_DB_PATH: /app/app/chroma_db
+      KNOWLEDGE_BASE_PATH: /app/app/knowledge_base
+      IMAGE_MAX_BYTES: ${IMAGE_MAX_BYTES:-10485760}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-120}
+      EMBEDDING_TIMEOUT_SECONDS: ${EMBEDDING_TIMEOUT_SECONDS:-30}
+      RETRIEVAL_MIN_SCORE: ${RETRIEVAL_MIN_SCORE:-0.25}
+      MAX_AGENT_RETRIES: ${MAX_AGENT_RETRIES:-1}
+    depends_on:
+      one-api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  one-api-data:
+  chroma-data:

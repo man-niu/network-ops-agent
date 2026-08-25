@@ -100,6 +100,26 @@ class Settings(BaseModel):
     def resolved_embedding_api_key(self) -> str:
         return self.embedding_api_key or self.one_api_key
 
+    def llm_provider(self) -> str:
+        base = self.one_api_base if self.one_api_key else self.deepseek_api_base
+        normalized = base.lower()
+        if "siliconflow" in normalized:
+            return "siliconflow"
+        if "deepseek.com" in normalized:
+            return "deepseek"
+        if self.one_api_key:
+            return "openai-compatible-gateway"
+        return "none"
+
+    def llm_base_url(self) -> str:
+        return (self.one_api_base if self.one_api_key else self.deepseek_api_base).rstrip("/")
+
+    def embedding_provider(self) -> str:
+        if not self.resolved_embedding_api_key():
+            return "local-fallback"
+        base = self.resolved_embedding_api_base().lower()
+        return "siliconflow" if "siliconflow" in base else "openai-compatible"
+
 
 settings = Settings()
 
